@@ -1,0 +1,47 @@
+﻿{
+    "Vpcs": [
+        {
+            "OwnerId": "034220092639",
+            "InstanceTenancy": "default",
+            "CidrBlockAssociationSet": [
+                {
+                    "AssociationId": "vpc-cidr-assoc-0a9cf35974182ac7a",
+                    "CidrBlock": "10.0.0.0/16",
+                    "CidrBlockState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "IsDefault": false,
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-vpc"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                }
+            ],
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "State": "available",
+            "CidrBlock": "10.0.0.0/16",
+            "DhcpOptionsId": "dopt-0d20b1ded9ea9250c"
+        }
+    ]
+}

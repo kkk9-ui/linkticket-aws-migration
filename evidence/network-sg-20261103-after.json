@@ -1,0 +1,566 @@
+﻿{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-0cac65970ec219c42",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 22,
+                    "ToPort": 22,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "EICE SSH tunnel to WEB instances",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-0a6ad38ca25a6325d"
+                        },
+                        {
+                            "Description": "EICE SSH tunnel to WAS instances",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-01cb6adb69cc3b774"
+                        },
+                        {
+                            "Description": "EICE SSH tunnel to Redis instance",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-06db49b89d2304623"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-eice-sg"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                }
+            ],
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "SecurityGroupArn": "arn:aws:ec2:ap-northeast-2:034220092639:security-group/sg-0cac65970ec219c42",
+            "OwnerId": "034220092639",
+            "GroupName": "linkticket-prd-eice-sg",
+            "Description": "EC2 Instance Connect Endpoint; SSH tunnel access to WEB/WAS only",
+            "IpPermissions": []
+        },
+        {
+            "GroupId": "sg-01cb6adb69cc3b774",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 6379,
+                    "ToPort": 6379,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "WAS to Redis cache/session service",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-06db49b89d2304623"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 3306,
+                    "ToPort": 3306,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "WAS to RDS database",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-061ec422e1474642e"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 443,
+                    "ToPort": 443,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "S3 public endpoint traffic, SSM, and CloudWatch via route/NAT or endpoints",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-was-sg"
+                }
+            ],
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "SecurityGroupArn": "arn:aws:ec2:ap-northeast-2:034220092639:security-group/sg-01cb6adb69cc3b774",
+            "OwnerId": "034220092639",
+            "GroupName": "linkticket-prd-was-sg",
+            "Description": "WAS tier; accepts application traffic only from WEB",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 22,
+                    "ToPort": 22,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "SSH access to WAS only through EC2 Instance Connect Endpoint",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-0cac65970ec219c42"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 8082,
+                    "ToPort": 8082,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "WEB to Gunicorn/Django on TCP 8082",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-0a6ad38ca25a6325d"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-07c4873990cdb5b50",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "ALB forwards requests and health checks to WEB",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-0a6ad38ca25a6325d"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-alb-sg"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                }
+            ],
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "SecurityGroupArn": "arn:aws:ec2:ap-northeast-2:034220092639:security-group/sg-07c4873990cdb5b50",
+            "OwnerId": "034220092639",
+            "GroupName": "linkticket-prd-alb-sg",
+            "Description": "Public entry point for HTTPS and HTTP-to-HTTPS redirect",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "HTTP listener redirects clients to HTTPS",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 443,
+                    "ToPort": 443,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Public HTTPS entry point",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-061ec422e1474642e",
+            "IpPermissionsEgress": [],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-rds-sg"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                }
+            ],
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "SecurityGroupArn": "arn:aws:ec2:ap-northeast-2:034220092639:security-group/sg-061ec422e1474642e",
+            "OwnerId": "034220092639",
+            "GroupName": "linkticket-prd-rds-sg",
+            "Description": "Database tier; accepts database traffic only from WAS",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 3306,
+                    "ToPort": 3306,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "WAS to RDS database",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-01cb6adb69cc3b774"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-03cfc4e1a2f79a14e",
+            "IpPermissionsEgress": [],
+            "Tags": [
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-default-sg"
+                }
+            ],
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "SecurityGroupArn": "arn:aws:ec2:ap-northeast-2:034220092639:security-group/sg-03cfc4e1a2f79a14e",
+            "OwnerId": "034220092639",
+            "GroupName": "default",
+            "Description": "default VPC security group",
+            "IpPermissions": []
+        },
+        {
+            "GroupId": "sg-0a6ad38ca25a6325d",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 8082,
+                    "ToPort": 8082,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "WEB to WAS application port",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-01cb6adb69cc3b774"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 443,
+                    "ToPort": 443,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "SSM, CloudWatch Agent, HTTPS services via configured route/NAT or endpoints",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [
+                        {
+                            "Description": "WEB HTTPS access to S3 through the S3 Gateway Endpoint",
+                            "PrefixListId": "pl-78a54011"
+                        }
+                    ]
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 2049,
+                    "ToPort": 2049,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "WEB mounts EFS over NFS",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-04386964f3b526b6b"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-web-sg"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                }
+            ],
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "SecurityGroupArn": "arn:aws:ec2:ap-northeast-2:034220092639:security-group/sg-0a6ad38ca25a6325d",
+            "OwnerId": "034220092639",
+            "GroupName": "linkticket-prd-web-sg",
+            "Description": "WEB tier; accepts HTTP only from ALB",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "ALB forwards HTTP requests and health checks to WEB",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-07c4873990cdb5b50"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 22,
+                    "ToPort": 22,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "SSH access to WEB only through EC2 Instance Connect Endpoint",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-0cac65970ec219c42"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-06db49b89d2304623",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 443,
+                    "ToPort": 443,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "SSM and HTTPS services via configured route/NAT or endpoints",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-redis-sg"
+                }
+            ],
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "SecurityGroupArn": "arn:aws:ec2:ap-northeast-2:034220092639:security-group/sg-06db49b89d2304623",
+            "OwnerId": "034220092639",
+            "GroupName": "linkticket-prd-redis-sg",
+            "Description": "Redis tier; accepts cache traffic only from WAS",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 22,
+                    "ToPort": 22,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "SSH access to Redis only through EICE",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-0cac65970ec219c42"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 6379,
+                    "ToPort": 6379,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "WAS to Redis cache/session service",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-01cb6adb69cc3b774"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-04386964f3b526b6b",
+            "IpPermissionsEgress": [],
+            "Tags": [
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-efs-sg"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                }
+            ],
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "SecurityGroupArn": "arn:aws:ec2:ap-northeast-2:034220092639:security-group/sg-04386964f3b526b6b",
+            "OwnerId": "034220092639",
+            "GroupName": "linkticket-prd-efs-sg",
+            "Description": "EFS mount target; accepts NFS only from WEB",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 2049,
+                    "ToPort": 2049,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "WEB mounts EFS over NFS",
+                            "UserId": "034220092639",
+                            "GroupId": "sg-0a6ad38ca25a6325d"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        }
+    ]
+}

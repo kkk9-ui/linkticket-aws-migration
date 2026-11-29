@@ -1,0 +1,18 @@
+# 복사해서 terraform.tfvars로 만들고 필요한 것만 바꾼다. (terraform.tfvars는 Git에 올리지 않는다)
+
+# 기본값이 다른 담당 코드(network, compute)의 이름 규칙과 같다.
+# project     = "linkticket"
+# environment = "prd"
+
+# 아래는 기본값을 바꿔야 할 때만
+# network_state_key = "linkticket/network/terraform.tfstate"
+
+# RDS 사양 등은 확정되면 지정
+# db_instance_class   = "db.t4g.small"
+# db_enable_audit_log = true
+
+# 네트워크 담당이 만든 ID를 입력한다(네트워크 state를 읽지 않는다)
+db_subnet_ids         = ["subnet-xxxxxxxx", "subnet-xxxxxxxx"]
+efs_subnet_ids        = ["subnet-xxxxxxxx", "subnet-xxxxxxxx"]
+rds_security_group_id = "sg-xxxxxxxx"
+efs_security_group_id = "sg-xxxxxxxx"

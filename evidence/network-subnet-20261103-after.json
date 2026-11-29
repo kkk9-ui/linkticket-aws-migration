@@ -1,0 +1,316 @@
+﻿{
+    "Subnets": [
+        {
+            "AvailabilityZoneId": "apne2-az3",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "034220092639",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "Tier",
+                    "Value": "Public"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-public-c"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:ap-northeast-2:034220092639:subnet/subnet-047b439db92f038b5",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-047b439db92f038b5",
+            "State": "available",
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "CidrBlock": "10.0.2.0/24",
+            "AvailableIpAddressCount": 250,
+            "AvailabilityZone": "ap-northeast-2c",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": false
+        },
+        {
+            "AvailabilityZoneId": "apne2-az1",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "034220092639",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-public-a"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Tier",
+                    "Value": "Public"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:ap-northeast-2:034220092639:subnet/subnet-0fedaea0fb6cd850f",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-0fedaea0fb6cd850f",
+            "State": "available",
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "CidrBlock": "10.0.1.0/24",
+            "AvailableIpAddressCount": 250,
+            "AvailabilityZone": "ap-northeast-2a",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": false
+        },
+        {
+            "AvailabilityZoneId": "apne2-az3",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "034220092639",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Tier",
+                    "Value": "Private-APP"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-app-c"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:ap-northeast-2:034220092639:subnet/subnet-0d1dde06b190b99eb",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-0d1dde06b190b99eb",
+            "State": "available",
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "CidrBlock": "10.0.12.0/24",
+            "AvailableIpAddressCount": 248,
+            "AvailabilityZone": "ap-northeast-2c",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": false
+        },
+        {
+            "AvailabilityZoneId": "apne2-az1",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "034220092639",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-app-a"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Tier",
+                    "Value": "Private-APP"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:ap-northeast-2:034220092639:subnet/subnet-0851986a47ed0f15d",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-0851986a47ed0f15d",
+            "State": "available",
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "CidrBlock": "10.0.11.0/24",
+            "AvailableIpAddressCount": 246,
+            "AvailabilityZone": "ap-northeast-2a",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": false
+        },
+        {
+            "AvailabilityZoneId": "apne2-az1",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "034220092639",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "Tier",
+                    "Value": "Private-DB"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-db-a"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:ap-northeast-2:034220092639:subnet/subnet-041f588ed8e4e5042",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-041f588ed8e4e5042",
+            "State": "available",
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "CidrBlock": "10.0.21.0/24",
+            "AvailableIpAddressCount": 250,
+            "AvailabilityZone": "ap-northeast-2a",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": false
+        },
+        {
+            "AvailabilityZoneId": "apne2-az3",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "034220092639",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "Env",
+                    "Value": "prd"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "linkticket-prd-db-c"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Tier",
+                    "Value": "Private-DB"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "linkticket"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "A"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:ap-northeast-2:034220092639:subnet/subnet-0ba74705f11278d15",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-0ba74705f11278d15",
+            "State": "available",
+            "VpcId": "vpc-0f859366cfa6b1d34",
+            "CidrBlock": "10.0.22.0/24",
+            "AvailableIpAddressCount": 250,
+            "AvailabilityZone": "ap-northeast-2c",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": false
+        }
+    ]
+}
